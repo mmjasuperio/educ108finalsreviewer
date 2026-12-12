@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TTL1 Final Reviewer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an encouraging study partner; plain words, quick wins.
+   IDEA: a stack of index cards and a study notebook, one topic per tab.
+   PICTURE: the flip cards, the clickable cone and the TPACK circles.
+   COLOUR and TYPE: deep blue for actions, green for right, red for try again, amber for the current card; Lexend headings, Atkinson Hyperlegible text.
+   LAYOUT: sticky topic tabs; one reading column per topic; activities stacked below the key ideas. */
+:root{
+  --paper:#F4F6F8; --surface:#FFFFFF; --ink:#16202E; --muted:#4E5C70; --line:#D3DAE3;
+  --primary:#1B5E8C; --primary-ink:#FFFFFF; --primary-soft:#E1ECF5;
+  --good:#16704A; --good-soft:#DDF1E6; --bad:#A8372A; --bad-soft:#F8E1DD; --amber:#B86E00; --amber-soft:#FCEED8;
+  --scale:1; color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0F141B; --surface:#171E28; --ink:#E7ECF2; --muted:#A2AEBE; --line:#2C3644;
+  --primary:#86BCE4; --primary-ink:#0A1824; --primary-soft:#182839;
+  --good:#6BD29A; --good-soft:#132F1F; --bad:#F2988B; --bad-soft:#3A1C18; --amber:#F2B45A; --amber-soft:#33270F; color-scheme:dark;}}
+:root[data-contrast="high"]{--paper:#000;--surface:#000;--ink:#fff;--muted:#fff;--line:#fff;--primary:#FFE14D;--primary-ink:#000;--primary-soft:#000;--good:#7CFF8A;--good-soft:#000;--bad:#FF9A9A;--bad-soft:#000;--amber:#FFB347;--amber-soft:#000;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{font-size:calc(100% * var(--scale))}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.6 "Atkinson Hyperlegible",Verdana,system-ui,sans-serif;overflow-x:clip;padding-top:env(safe-area-inset-top,0px)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+[hidden]{display:none!important}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.hrow{display:flex;gap:.6rem;align-items:center;padding-block:.55rem;flex-wrap:wrap}
+.brand{font-family:Lexend,system-ui,sans-serif;font-weight:700;font-size:1rem;line-height:1.2;margin:0;flex:1}
+.brand small{display:block;font-family:inherit;font-weight:400;color:var(--muted);font-size:.78rem}
+.pill{border:2px solid var(--primary);color:var(--primary);background:none;border-radius:999px;padding:.2rem .75rem;font-weight:700;font-size:.85rem;cursor:pointer;min-height:38px}
+.tabs{display:flex;gap:.35rem;overflow-x:auto;padding-bottom:.55rem;scrollbar-width:thin}
+.tabs a{flex:none;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);background:var(--paper);border-radius:10px;padding:.35rem .75rem;font-size:.9rem;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center;gap:.35rem}
+.tabs a[aria-current="page"]{background:var(--primary);border-color:var(--primary);color:var(--primary-ink);font-weight:700}
+.tabs .pct{font-size:.75rem;opacity:.85}
+.opts-bar{border-top:1px solid var(--line);padding-block:.6rem;display:flex;gap:1rem;flex-wrap:wrap}
+.seg{border:1.5px solid var(--line);background:var(--paper);border-radius:8px;padding:.2rem .6rem;cursor:pointer;font-size:.85rem;min-height:36px}
+.seg[aria-pressed="true"]{background:var(--primary);color:var(--primary-ink);border-color:var(--primary);font-weight:700}
+main{padding-block:1.5rem 4rem}
+h1{font-family:Lexend,system-ui,sans-serif;font-size:clamp(1.7rem,4.5vw,2.5rem);line-height:1.08;margin:0 0 .5rem;text-wrap:balance}
+h2{font-family:Lexend,system-ui,sans-serif;font-size:1.3rem;line-height:1.25;margin:2.2rem 0 .6rem;text-wrap:balance}
+h3{font-family:Lexend,system-ui,sans-serif;font-size:1.05rem;margin:0 0 .35rem}
+p{margin:0 0 .9rem;max-width:68ch}
+.lede{font-size:1.12rem;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem;margin:1rem 0}
+.hint{color:var(--muted);font-size:.93rem}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:.45rem .55rem;text-align:left;vertical-align:top}
+th{background:var(--primary-soft);font-family:Lexend,system-ui,sans-serif;font-weight:600}
+details.k{border-bottom:1px solid var(--line);padding:.7rem 0}
+details.k:last-child{border-bottom:0}
+details.k summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:1rem;min-height:36px;align-items:center}
+details.k summary::-webkit-details-marker{display:none}
+details.k summary::after{content:"Show";font-size:.78rem;color:var(--primary);border:1.5px solid var(--primary);border-radius:6px;padding:0 .4rem;flex:none}
+details.k[open] summary::after{content:"Hide"}
+details.k > div{padding-top:.4rem}
+ul,ol{padding-left:1.25rem;margin:.2rem 0 .8rem} li{margin-bottom:.2rem}
+.btn{border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:.55rem 1rem;font-weight:700;cursor:pointer;min-height:46px}
+.btn:hover{border-color:var(--primary)}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+.btn.sm{min-height:40px;padding:.35rem .8rem;font-size:.92rem}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.ok{background:var(--good-soft)!important;border-color:var(--good)!important;color:var(--good)!important}
+.no{background:var(--bad-soft)!important;border-color:var(--bad)!important;color:var(--bad)!important}
+.fb{font-weight:700;margin-top:.45rem;min-height:1.4em}
+.fb.ok-t{color:var(--good)} .fb.no-t{color:var(--bad)}
+.meter{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.meter span{display:block;height:100%;background:var(--good);width:0;transition:width .3s}
+/* overview */
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.7rem}
+.topics a{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:1rem}
+.topics a:hover{border-color:var(--primary)}
+.topics .n{font-family:Lexend,system-ui,sans-serif;color:var(--primary);font-weight:700;font-size:.85rem}
+.topics .meter{margin-top:.6rem}
+/* flashcards */
+.deck{display:grid;gap:.7rem}
+.fc{perspective:1000px;border:0;background:none;padding:0;cursor:pointer;min-height:210px;width:100%;text-align:left}
+.fc-in{position:relative;min-height:210px;transition:transform .45s;transform-style:preserve-3d}
+.fc[aria-pressed="true"] .fc-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:1.2rem 1.3rem;display:flex;flex-direction:column;justify-content:center;gap:.4rem;overflow:auto}
+.front{background:var(--primary);color:var(--primary-ink)}
+.front b{font-family:Lexend,system-ui,sans-serif;font-size:1.5rem;line-height:1.15}
+.front small{opacity:.85}
+.back{background:var(--surface);border:2px solid var(--primary);transform:rotateY(180deg);font-size:1.05rem}
+.deckbar{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.count{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:700}
+/* sorter */
+.stmt{padding:.8rem 0;border-bottom:1px solid var(--line)}
+.stmt:last-child{border-bottom:0}
+.stmt > p{margin:0 0 .45rem;font-weight:700}
+.choices{display:flex;flex-wrap:wrap;gap:.4rem}
+.choices button{border:1.5px solid var(--line);background:var(--paper);border-radius:10px;padding:.35rem .7rem;cursor:pointer;min-height:40px;font-size:.93rem}
+.choices button:hover{border-color:var(--primary)}
+/* order */
+.ord{display:grid;gap:.4rem}
+.oi{display:flex;gap:.5rem;align-items:center;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:.4rem .6rem}
+.oi .n{font-family:Lexend,system-ui,sans-serif;font-weight:700;width:1.5rem;color:var(--primary)}
+.oi span.t{flex:1}
+.oi button{width:2.4rem;height:2.4rem;border:1.5px solid var(--line);background:var(--surface);border-radius:8px;cursor:pointer;font-weight:700}
+/* cone */
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1rem;align-items:start}
+@media (max-width:720px){.two{grid-template-columns:1fr}}
+.cone{display:flex;flex-direction:column;gap:3px}
+.band{border:0;color:#fff;font-weight:700;font-size:.8rem;line-height:1.15;min-height:2.5rem;cursor:pointer;display:grid;place-items:center;text-align:center;padding:.2rem 0}
+.band span{display:block}
+.band[aria-pressed="true"]{outline:3px solid var(--amber);outline-offset:-3px;filter:brightness(1.2)}
+.axis{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);font-weight:700;margin-top:.3rem}
+.tag{display:inline-block;border:1.5px solid var(--line);border-radius:6px;padding:0 .45rem;font-size:.82rem;font-weight:700;margin-bottom:.4rem}
+/* venn */
+.vhit{cursor:pointer} .vhit rect{fill:var(--surface);stroke:var(--line);stroke-width:1.5} .vhit text{fill:var(--ink);font-weight:700;font-size:13px}
+.vhit.on rect{fill:var(--amber);stroke:var(--amber)} .vhit.on text{fill:#1a1200}
+svg text{font-family:"Atkinson Hyperlegible",Verdana,sans-serif}
+/* quiz */
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.2rem 1.3rem}
+.qtop{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:.4rem}
+.qq{font-family:Lexend,system-ui,sans-serif;font-weight:600;font-size:1.2rem;line-height:1.35;margin:0 0 .8rem}
+.qo{display:grid;gap:.5rem}
+.qo button{display:grid;grid-template-columns:2.3rem minmax(0,1fr) auto;gap:.7rem;align-items:center;text-align:left;width:100%;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:.6rem .8rem;cursor:pointer;min-height:54px}
+.qo button:hover:not([disabled]){border-color:var(--primary)}
+.qo .L{width:2.3rem;height:2.3rem;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-weight:700;font-family:Lexend,system-ui,sans-serif}
+.qo .m{font-weight:700;font-size:.85rem;white-space:nowrap}
+.qo button[disabled]{cursor:default}
+.why{margin-top:.8rem;padding:.7rem .9rem;border-radius:10px;background:var(--primary-soft)}
+.big{font-family:Lexend,system-ui,sans-serif;font-weight:700;font-size:3rem;line-height:1;font-variant-numeric:tabular-nums}
+.missed{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0}
+.chip{border:1.5px solid var(--bad);color:var(--bad);border-radius:999px;padding:0 .55rem;font-weight:700;font-size:.85rem}
+textarea{width:100%;min-height:170px;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:.7rem .8rem;resize:vertical;font-size:16px}
+.check label{display:flex;gap:.6rem;align-items:flex-start;padding:.35rem 0;cursor:pointer}
+.check input{width:1.3rem;height:1.3rem;margin-top:.2rem;accent-color:var(--good);flex:none}
+.saved{color:var(--good);font-weight:700;font-size:.88rem;min-height:1.3em}
+.nav{display:flex;justify-content:space-between;gap:.6rem;margin-top:2.5rem;flex-wrap:wrap}
+.nav a{text-decoration:none}
+footer{color:var(--muted);font-size:.85rem;padding-bottom:2rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="hrow"><p class="brand">Final Exam Reviewer<small>Technology for Teaching and Learning 1</small></p><button class="pill" type="button" id="optBtn" aria-expanded="false">Reading options</button></div>
+    <div class="opts-bar" id="optBar" hidden>
+      <span class="row"><b style="font-size:.85rem">Text size</b><button class="seg" type="button" data-scale="1">Normal</button><button class="seg" type="button" data-scale="1.15">Large</button><button class="seg" type="button" data-scale="1.3">Extra large</button></span>
+      <span class="row"><b style="font-size:.85rem">Contrast</b><button class="seg" type="button" data-contrast="normal">Normal</button><button class="seg" type="button" data-contrast="high">High</button></span>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Topics"></nav>
+  </div>
+</header>
+<main class="wrap" id="main" tabindex="-1"><p class="hint">Loading the reviewer…</p></main>
+<footer class="wrap">Your progress is saved in this browser on this device. Practice questions are for review only and are not the exam items.</footer>
+<script>
+{
+/* ================= DATA ================= */
+const T = [
+ {id:"home", tab:"Start"},
+ {id:"t1", tab:"1 · Ed Tech", title:"Educational technology: concepts and roles", items:12,
+  key:[
+   ["What educational technology is","<p>The study and ethical practice of helping people learn and perform better by creating, using and managing appropriate technological processes and resources. It covers the design, development and evaluation of systems, techniques and aids that improve learning. Its <b>primary function</b> is to improve the quality of education and the learning process.</p><p>Traditional tools such as chalkboards and bulletin boards <b>count</b>: they are human inventions that meet educational needs.</p>"],
+   ["Domains of educational technology","<div class='scroll'><table><tr><th>Domain</th><th>What happens</th></tr><tr><td>Design</td><td>Planning the learning experience</td></tr><tr><td>Development</td><td>Producing the materials</td></tr><tr><td>Utilization</td><td>The action phase: materials are used with learners</td></tr><tr><td>Management</td><td>Organizing and running resources and programs</td></tr><tr><td>Evaluation</td><td>Judging whether it worked</td></tr></table></div>"],
+   ["Roles of technology in teaching","<ul><li><b>Teaching tool:</b> the teacher uses it to deliver the lesson (projector, iPad, slides).</li><li><b>Learning tool:</b> learners use it to do their own work (Google Forms for research).</li><li><b>Tutor:</b> it teaches or guides a learner for a specific purpose (drill program, simulator).</li></ul>"],
+   ["Roles of technology in learning","<ul><li>Tool for <b>knowledge construction</b></li><li>Vehicle for <b>exploring</b> information</li><li>Context for <b>learning by doing</b> (simulations of real-world problems)</li><li><b>Social medium</b> for learning by <b>conversation</b> (group chats, forums)</li><li><b>Intellectual partner</b> for learning by <b>reflection</b></li></ul>"],
+   ["Types of knowledge","<ul><li><b>Declarative:</b> knowing what (facts)</li><li><b>Structural:</b> knowing how ideas connect (concept maps)</li><li><b>Procedural:</b> knowing how to do something</li></ul>"],
+   ["Big ideas to remember","<p>Technology supports the teacher but cannot replace one. It makes the teacher a guide, not a \"knowledge dispenser.\" It should not replace real face-to-face interaction, which builds social and emotional skills. Online learning suits people who must learn at their own pace and time.</p>"]],
+  cards:[["Educational technology","Design, development and evaluation of systems and aids that improve human learning."],["Utilization","The action phase: materials and processes are actually used with learners."],["Design (domain)","The planning stage of educational technology."],["Development (domain)","The production stage: making the materials."],["Technology as a tutor","Teaches or guides a learner for a specific purpose, like a drill app."],["Social medium role","Technology that supports learning by conversation, like a class group chat."],["Intellectual partner role","Technology that supports learning by reflection."],["Structural knowledge","Knowing how ideas and facts connect; built with concept maps."]],
+  sorts:[
+   {title:"Teaching tool, learning tool or tutor?",choices:["Teaching tool","Learning tool","Tutor"],items:[["A teacher projects a slideshow to explain photosynthesis.","Teaching tool"],["Learners use Google Forms to collect survey data for their research.","Learning tool"],["An app gives a child reading drills and adjusts to her level.","Tutor"],["Students make a video report on their phones.","Learning tool"]]},
+   {title:"Which domain is it?",choices:["Design","Development","Utilization","Management","Evaluation"],items:[["Writing the storyboard for a new module","Design"],["Recording and editing the video lessons","Development"],["Showing the video lessons to the class","Utilization"],["Scheduling which classes use the computer lab","Management"],["Checking whether scores improved after the module","Evaluation"]]}]},
+ {id:"t2", tab:"2 · ICT & safety", title:"ICT competencies and safe, responsible use of ICT", items:10,
+  key:[
+   ["The seven ICT competency domains","<div class='scroll'><table><tr><th>Domain</th><th>The teacher…</th></tr><tr><td>Policy Awareness</td><td>knows and follows ICT policies; considers the learning environment</td></tr><tr><td>Curriculum and Assessment</td><td>evaluates and develops digital resources; builds information literacy, communication, innovation and career skills</td></tr><tr><td>Pedagogy</td><td>uses digital tools so learners collaborate and build knowledge</td></tr><tr><td>Technology Tools</td><td>shows technical skill; creates new learning opportunities and a community of learners</td></tr><tr><td>Organization and Administration</td><td>manages technology-assisted instruction; joins shared decision-making</td></tr><tr><td>Teacher Professional Learning</td><td>explores new technologies; works with colleagues and stakeholders to grow</td></tr><tr><td>Teacher Disposition</td><td>practices social, ethical and legal responsibility; positive attitude toward ICT</td></tr></table></div>"],
+   ["Digital literacy vs. digital learning","<p><b>Digital literacy:</b> finding, evaluating, using, sharing and creating content. <b>Digital learning:</b> learning supported by technology, including blended learning (face-to-face plus online).</p>"],
+   ["Risks of ICT and e-networking","<ul><li>Cyberbullying; sexually explicit images or messages</li><li>Long exposure to online technology, especially at an early age</li><li>Addiction to gambling and gaming</li><li>Social pressure to keep up online networks</li></ul><p>Learning new technologies is a <b>benefit</b>, not a risk.</p>"],
+   ["Cyberbullying: what to do","<ul><li><b>If targeted:</b> tell a responsible adult and keep the messages as evidence. Never hide it, fight back or meet the bully.</li><li><b>Prevent it:</b> use privacy settings; keep personal information private; don't accept strangers.</li><li><b>Online \"friends\":</b> never meet alone; tell a trusted adult.</li></ul>"],
+   ["Other terms","<ul><li><b>Identity fraud:</b> someone uses your personal information to open accounts in your name.</li><li><b>Minor ICT misuse:</b> phone ringing in class, unrelated downloads, phone camera without permission. <b>Phishing</b>, theft and fraud are <b>serious</b>.</li><li><b>Mobile security:</b> screen lock, updated security software, avoid public Wi-Fi.</li><li><b>E-safety:</b> safeguarding children and young people in the digital world.</li></ul>"]],
+  cards:[["Policy Awareness","Knows and follows ICT policies and considers the needs of the learning environment."],["Teacher Disposition","Social, ethical and legal responsibility, with a positive attitude toward ICT."],["Teacher Professional Learning","Explores new technologies and collaborates with colleagues and stakeholders to grow."],["Organization and Administration","Manages technology-assisted instruction and joins shared decision-making."],["Identity fraud","Someone uses your personal information to open accounts or credit cards in your name."],["Phishing","Tricking people online to steal money or information. A serious offense, not a minor misuse."],["Digital literacy","Finding, evaluating, using, sharing and creating content."],["E-safety","Safeguarding children and young people in the digital world."]],
+  sorts:[
+   {title:"Which ICT competency domain?",choices:["Policy Awareness","Curriculum and Assessment","Pedagogy","Technology Tools","Organization and Administration","Teacher Professional Learning","Teacher Disposition"],items:[["Reads the school's acceptable-use policy before trying a new app","Policy Awareness"],["Designs a digital quiz and rubric aligned to the curriculum","Curriculum and Assessment"],["Sets up breakout groups so learners build a shared slide deck","Pedagogy"],["Troubleshoots the class tablets and sets up a learning hub","Technology Tools"],["Helps plan the school's schedule for the computer lab","Organization and Administration"],["Attends a webinar on new tools and shares notes with co-teachers","Teacher Professional Learning"],["Always cites sources and models respectful online behavior","Teacher Disposition"]]},
+   {title:"Safe or risky?",choices:["Safe","Risky"],items:[["Using a screen lock on your phone","Safe"],["Checking your bank account on free mall Wi-Fi","Risky"],["Accepting a friend request from a stranger who sends gifts","Risky"],["Telling a teacher about mean messages and saving screenshots","Safe"],["Posting your home address in your profile","Risky"],["Keeping your security software updated","Safe"]]}]},
+ {id:"t3", tab:"3 · Module 3", title:"Module 3: tools for technology-enhanced lessons", items:21,
+  key:[
+   ["Non-digital materials","<p>Materials make learning meaningful and lasting, <b>make the inaccessible accessible</b>, give a shared experience and encourage participation. Low-cost materials work where technology or power is limited. Move from <b>concrete to abstract</b>: real objects, then models, then pictures, then words.</p><div class='scroll'><table><tr><th>Material</th><th>Key feature</th></tr><tr><td>Diorama</td><td>Small 3D scene built in layers around one theme</td></tr><tr><td>Nature table</td><td>Real objects, changed with the seasons</td></tr><tr><td>Writing board</td><td>Most common visual aid</td></tr><tr><td>Flip chart</td><td>Large pad on a stand</td></tr><tr><td>Zigzag board</td><td>3–4 hinged boards that fold and travel</td></tr><tr><td>Wall display</td><td>Items, often learners' work, on a wall</td></tr><tr><td>Rope and pole board</td><td>Posters on a rope between two poles; for venues with few walls</td></tr></table></div>"],
+   ["Six design guidelines and board tips","<p><b>Unity</b> (one idea + headline), <b>simplicity</b> (understood in 10–15 seconds), <b>legibility</b> (readable from the back), <b>consistency</b> (same fonts and art style), <b>clarity</b> (no tiny type, no all caps), <b>quality</b> (neat, error-free).</p><p>Don't talk while facing the board. Prepare complex drawings ahead. Use wide-tipped markers and white space. Prepare flip chart pages on every other page, since ink shows through.</p>"],
+   ["ICT tools","<ul><li><b>ICT purposes:</b> processing information, accessing resources, sharing resources (internet, Bluetooth), expressing creativity, effective collaboration (web conferencing, wikis, forums).</li><li><b>QR code:</b> Quick Response; <b>Denso-Wave, 1994</b>. Saves mistyping long links; can open audio instructions. Test it before use.</li><li><b>Infographic:</b> presents data, simplifies a concept, explains how something works, compares two things, shares facts.</li><li><b>Padlet:</b> an online bulletin board; anyone posts from anywhere, anytime.</li><li>How the teacher integrates a tool matters more than the tool.</li></ul>"],
+   ["ePortfolio and Gibbs' cycle","<p>Start the ePortfolio at the <b>beginning of the term</b>. Learners choose what to include, which builds accountability. <b>Reflections are the most essential part.</b> Use Sharing and Permissions to limit who sees it.</p><p>Gibbs: <b>Description</b> (what happened?) → <b>Feelings</b> → <b>Evaluation</b> (good and bad) → <b>Analysis</b> (what sense can you make?) → <b>Conclusion</b> (what else could you have done?) → <b>Action plan</b> (next time?).</p>"],
+   ["Collaborative tools","<ul><li><b>Skype:</b> free videoconferencing; brings in faraway experts.</li><li><b>Wiki:</b> group writing that records each member's contribution, even at different times.</li><li><b>Blog:</b> online journal; give prompts, cite sources, protect personal information.</li><li><b>Google Forms/Groups:</b> collect everyone's ideas in one place.</li></ul>"],
+   ["Digital literacy","<p>Digital <b>skills</b> are doing; digital <b>literacy</b> adds judging and choosing responsibly.</p><ul><li><b>Media literacy:</b> reading media critically and producing multimedia</li><li><b>Information literacy:</b> finding and checking information (legitimate, expert, current, unbiased)</li><li><b>ICT literacy:</b> choosing and using devices and apps</li><li><b>Identity management:</b> online safety and a good digital reputation</li></ul>"]],
+  cards:[["Diorama","A small 3D scene built in layers around one theme."],["Nature table","A display of real objects that changes with the seasons."],["Zigzag board","Three or four hinged boards that fold up and can be carried."],["Unity","Each visual aid shows only one idea, with a headline."],["Legibility","Text is big enough to read from the back of the room."],["QR code","Quick Response code, created by Denso-Wave in 1994."],["Wiki","Pages a group writes together; records each member's contribution."],["Gibbs: Analysis","What sense can you make of the situation?"],["Gibbs: Conclusion","What else could you have done?"],["Media literacy","Reading media critically and producing multimedia, such as a digital story."]],
+  sorts:[
+   {title:"Which material fits?",choices:["Diorama","Nature table","Zigzag board","Rope and pole board"],items:[["Show a miniature scene of a village in the 1800s","Diorama"],["Display real shells and pebbles from the beach","Nature table"],["Teach in three different barangays this week","Zigzag board"],["Hang posters in an open-air covered court","Rope and pole board"]]},
+   {title:"Which digital tool fits?",choices:["QR code","Infographic","Padlet","Wiki","Skype","Blog"],items:[["Learners scan to open a video at each station","QR code"],["Summarize survey results on one page","Infographic"],["Collect sticky-note ideas from the whole class online","Padlet"],["Co-write a group report and see who wrote what","Wiki"],["Talk live with an author from another country","Skype"],["Keep a weekly reading journal that classmates comment on","Blog"]]},
+   {title:"Which digital literacy?",choices:["Media literacy","Information literacy","ICT literacy","Identity management"],items:[["Checks whether a website's author is an expert before citing it","Information literacy"],["Edits a captioned video for a class project","Media literacy"],["Chooses the right app for making a mind map","ICT literacy"],["Removes old embarrassing posts to keep a good online image","Identity management"]]}],
+  order:{title:"Put Gibbs' Reflective Cycle in order",items:["Description","Feelings","Evaluation","Analysis","Conclusion","Action plan"]}},
+ {id:"t4", tab:"4 · Dale's Cone", title:"Edgar Dale's Cone of Experience", items:11,
+  key:[
+   ["How the cone is arranged","<p>By <b>degree of abstraction</b>, not difficulty. A photo of a tree is not harder than a play of Hamlet, only less concrete. The cone is a <b>continuum</b>: bands overlap and blend. Teachers start with the experience that fits their learners.</p>"],
+   ["Bruner's three stages","<p><b>Enactive</b> (actions) → <b>iconic</b> (pictures and icons) → <b>symbolic</b> (symbols and words). Young learners move in that order. A child can name an animal she has never seen because she learned it from pictures (iconic).</p>"],
+   ["The eight M's","<p>Milieu (environment), matter (content), method (activities), material (resources), media (communication system), motivation, mastery, measurement (evidence of learning). <b>Media and material</b> are the elements of the cone.</p>"],
+   ["Three pitfalls","<ol><li>Using <b>one medium in isolation</b></li><li>Moving to the <b>abstract without a concrete foundation</b></li><li>Getting <b>stuck in the concrete</b></li></ol><p>Beware cones with percentages on each band: learning also depends on things like motivation.</p>"]],
+  cards:[["Degree of abstraction","The basis for arranging the bands, not difficulty."],["Continuum","The bands overlap and blend; teachers can move across them."],["Contrived experiences","Models, miniatures and mock-ups for things beyond learners' reach."],["Enactive stage","Learning through actions."],["Iconic stage","Learning through pictures and icons."],["Milieu","The learning environment."],["Media and material","The two M's that are the elements of the cone."],["Stuck in the concrete","A pitfall: learners never move to words and symbols."]],
+  sorts:[
+   {title:"Which band of the cone?",choices:["Direct purposeful experiences","Contrived experiences","Dramatized experiences","Demonstrations","Study trips","Exhibits","Visual symbols","Verbal symbols"],items:[["Learners plant mongo seeds and observe them grow","Direct purposeful experiences"],["Learners study a model of the solar system","Contrived experiences"],["Learners act out a scene from Florante at Laura","Dramatized experiences"],["The teacher shows how to tie a reef knot, step by step","Demonstrations"],["The class visits a local radio station","Study trips"],["Learners view a museum display of old coins","Exhibits"],["Learners interpret a bar graph of monthly rainfall","Visual symbols"],["Learners read the definition of \"ecosystem\"","Verbal symbols"]]},
+   {title:"Which pitfall?",choices:["One medium in isolation","Abstract without concrete","Stuck in the concrete"],items:[["A teacher uses only slides every day for the whole semester","One medium in isolation"],["Learners memorize the formula for speed without ever timing anything","Abstract without concrete"],["Learners keep building with blocks but never learn the word \"cube\"","Stuck in the concrete"]]}],
+  order:{title:"Order a lesson on parts of a plant, concrete to abstract",items:["Learners handle and pull apart a real plant","Learners label a drawing of a plant","Learners read and write the terms root, stem and leaf"]}},
+ {id:"t5", tab:"5 · TPACK", title:"TPACK", items:11,
+  key:[
+   ["Who and what","<p><b>Mishra and Koehler (2006)</b> added technology to <b>Lee Shulman's Pedagogical Content Knowledge</b>. Shulman called PCK \"teaching at its best.\" TPACK describes the capability of the 21st-century teacher.</p>"],
+   ["How to plan with TPACK","<p>Start with the <b>content</b>, then the <b>pedagogy</b>, then layer in the <b>technology</b>. Never build a lesson around a tool because it is new.</p>"],
+   ["Reading a self-assessment drawing","<p>A bigger circle means a stronger area. A big technology circle with a small content circle means the TPACK is <b>skewed toward technology</b>, so strengthen content.</p>"],
+   ["Contexts","<p>The dashed outer circle: the real setting, such as internet access, devices and the learners themselves.</p>"]],
+  cards:[["CK","The \"what\": facts, concepts and theories of a subject."],["PK","The \"how\": strategies, learning theories and assessment."],["TK","Selecting and using tools, and the quality of content reached through them."],["PCK","Making a subject understandable, with or without technology."],["TCK","Technology used in a specific subject to deepen understanding of its content."],["TPK","Technology used to manage learning, such as group work tools."],["Contexts","The real setting: internet, devices, school and learners."],["Mishra and Koehler","Developed TPACK in 2006."]],
+  sorts:[
+   {title:"Which TPACK area?",choices:["CK","PK","TK","PCK","TCK","TPK","TPACK"],items:[["Knows the causes and effects of climate change thoroughly","CK"],["Uses cooperative learning and exit tickets","PK"],["Can set up Google Classroom and fix login problems","TK"],["Uses role-play to make a historical event understandable","PCK"],["Uses GeoGebra so learners see how changing the slope moves a line","TCK"],["Uses an online poll to check every learner's understanding quickly","TPK"],["Learners use a circuit simulation app in an inquiry lesson, assessed with a rubric","TPACK"]]}]},
+ {id:"test", tab:"Practice test"},
+ {id:"design", tab:"Design task"}
+];
+const BANDS=[["Verbal symbols","Words, codes, formulas","Symbolic"],["Visual symbols","Charts, graphs, maps, flow charts","Symbolic"],["Recordings, radio, still pictures","A radio report; a photograph","Iconic"],["Motion pictures","A documentary or film","Iconic"],["Educational television","A science program on TV","Iconic"],["Exhibits","A science fair or museum display","Iconic"],["Study trips","Visiting a farm, bakery or fish port","Iconic"],["Demonstrations","Showing step by step how to do something","Iconic"],["Dramatized experiences","Role-playing a market or a meeting","Enactive"],["Contrived experiences","A model of the heart; a globe","Enactive"],["Direct purposeful experiences","Planting seeds; cooking rice in class","Enactive"]];
+const VENN={TK:["Technological knowledge (TK)","Knowing how to select, use and integrate tools, and the quality of content learners reach through them."],PK:["Pedagogical knowledge (PK)","The \"how\" of teaching: strategies, learning theories, individual differences, assessment."],CK:["Content knowledge (CK)","The \"what\" of teaching: the facts, concepts and theories of a subject."],PCK:["Pedagogical content knowledge (PCK)","Making a subject's concepts understandable to learners, with or without technology."],TCK:["Technological content knowledge (TCK)","Technology used in a specific subject to deepen understanding, such as a graphing app in math."],TPK:["Technological pedagogical knowledge (TPK)","Technology used to manage learning, such as shared documents for group work."],TPACK:["TPACK","All three working together: what you teach, how you teach it, and the tool that strengthens both."],CTX:["Contexts","The real setting around the lesson: internet, devices, school and learners."]};
+const Q=[
+ ["A teacher maps out the activities and materials for next week's unit before making anything. Which domain is this?",["Design","Development","Utilization","Evaluation"],0,"Design is the planning stage.","t1"],
+ ["A drill program gives a learner practice items and feedback until she masters the skill. Which role of technology is this?",["Teaching tool","Learning tool","Tutor","Communication tool"],2,"It teaches and guides one learner toward a specific goal.","t1"],
+ ["Learners use a virtual science lab to see what happens when they change one variable. Which role of technology in learning is shown?",["Intellectual partner for reflection","Context for learning by doing","Social medium for conversation","Vehicle for storing grades"],1,"A simulation lets learners learn by doing.","t1"],
+ ["Which statement about educational technology is TRUE?",["It includes traditional tools such as chalkboards","It refers only to computers and gadgets","It aims to replace teachers in class","It is mainly for managing school records"],0,"Traditional tools are human inventions that meet educational needs.","t1"],
+ ["A teacher sits on the committee that schedules how the school's laptops are shared. Which ICT competency domain is this?",["Pedagogy","Technology Tools","Organization and Administration","Teacher Disposition"],2,"Managing technology use and joining school decisions.","t2"],
+ ["A classmate repeatedly posts a student's photo online with insulting captions. What is this?",["Identity fraud","Phishing","Data retention","Cyberbullying"],3,"Repeated online harm meant to humiliate someone.","t2"],
+ ["Which of the following is a RISK of using ICT?",["Addiction to online gaming","Learning to use new apps","Finding information faster","Talking with distant family"],0,"Addiction is a risk; the others are benefits.","t2"],
+ ["A teacher wants learners to see at a glance how frogs and toads are alike and different. Which tool fits BEST?",["A comparison infographic","A QR code to a long article","A rope and pole board of notes","A blank flip chart"],0,"Infographics compare two subjects side by side.","t3"],
+ ["A poster's title is written in tiny capital letters. Which design guideline is broken?",["Unity","Clarity","Consistency","Quality"],1,"Clarity means no tiny type and no all caps.","t3"],
+ ["Learners in different towns will write one report over a week, and the teacher wants to see who wrote what. Which tool fits BEST?",["Skype","A printed handout","A wiki","An infographic"],2,"A wiki records each member's contribution.","t3"],
+ ["A student writes: \"Next time, I will print my flash cards two days early.\" Which Gibbs stage is this?",["Feelings","Evaluation","Analysis","Action plan"],3,"It says what to do differently next time.","t3"],
+ ["A student writes: \"I felt proud when the class understood my diorama.\" Which Gibbs stage is this?",["Description","Feelings","Conclusion","Action plan"],1,"It names an emotion.","t3"],
+ ["Learners watch a captioned documentary about coral reefs. Which band of Dale's Cone is this?",["Motion pictures","Exhibits","Study trips","Verbal symbols"],0,"Films and documentaries are motion pictures.","t4"],
+ ["A teacher shows a map tracing the paths of recent typhoons. Which band is this?",["Still pictures","Verbal symbols","Visual symbols","Demonstrations"],2,"Maps, charts and graphs are visual symbols.","t4"],
+ ["Learners look at drawings of animals before learning their names. Which of Bruner's stages is this?",["Enactive","Iconic","Symbolic","Contrived"],1,"Iconic means learning through pictures.","t4"],
+ ["In the eight M's of teaching, which one refers to evidence that learning took place?",["Mastery","Motivation","Measurement","Method"],2,"Measurement is the evidence of learning.","t4"],
+ ["With no technology, an English teacher uses think-pair-share so learners can unpack a difficult poem. Which TPACK area is this?",["TK","TCK","TPK","PCK"],3,"A teaching strategy fitted to the content, without technology.","t5"],
+ ["A teacher sets up a video call so learners can interview a scientist. Which TPACK area is this?",["TPK","CK","PCK","TCK"],0,"Technology used to manage learning, such as reaching an expert.","t5"],
+ ["A teacher knows how to install apps, connect a projector and fix sound problems. Which area is this?",["PK","CK","TK","PCK"],2,"Skill with tools and devices.","t5"],
+ ["Which of these is part of the CONTEXT in the TPACK model?",["The school's internet access","The teacher's favorite app","The number of textbook pages","The paint color of the classroom"],0,"Contexts are the real conditions that shape the lesson.","t5"]
+];
+const DESIGN_CHECK=["My objective names the grade level, the subject and the learner's special need.","I start with a concrete experience from the lower bands of Dale's Cone.","I then use one digital tool, and I say how it is used.","I explain how my content, strategy and tool fit together (TPACK), not just what each one is.","I give one specific accommodation for the learner.","I give one rule for using the digital tool safely and responsibly."];
+
+/* ================= STATE ================= */
+const LS="ttl1-final-reviewer-v1";
+let S={}; try{S=JSON.parse(localStorage.getItem(LS))||{};}catch(e){S={};}
+S.seen=S.seen||{}; S.sort=S.sort||{}; S.order=S.order||{}; S.test=S.test||null; S.prefs=S.prefs||{}; S.design=S.design||{text:"",checks:[]};
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ================= READING OPTIONS ================= */
+function prefs(){ const p=S.prefs; document.documentElement.style.setProperty("--scale",p.scale||1);
+  if(p.contrast==="high")document.documentElement.setAttribute("data-contrast","high"); else document.documentElement.removeAttribute("data-contrast");
+  document.querySelectorAll("[data-scale]").forEach(b=>b.setAttribute("aria-pressed",String((p.scale||1)==+b.dataset.scale)));
+  document.querySelectorAll("[data-contrast]").forEach(b=>b.setAttribute("aria-pressed",String((p.contrast||"normal")===b.dataset.contrast))); }
+$("optBtn").onclick=e=>{const b=$("optBar");b.hidden=!b.hidden;e.currentTarget.setAttribute("aria-expanded",String(!b.hidden));};
+document.querySelectorAll("[data-scale]").forEach(b=>b.onclick=()=>{S.prefs.scale=+b.dataset.scale;save();prefs();});
+document.querySelectorAll("[data-contrast]").forEach(b=>b.onclick=()=>{S.prefs.contrast=b.dataset.contrast;save();prefs();});
+
+/* ================= PROGRESS ================= */
+function topicProgress(t){
+  let done=0,total=0;
+  total+=t.cards.length; done+=Object.keys(S.seen[t.id]||{}).length;
+  t.sorts.forEach((s,si)=>{ total+=s.items.length; const r=S.sort[t.id+"-"+si]||{}; done+=Object.values(r).filter(Boolean).length; });
+  if(t.order){ total+=1; if(S.order[t.id]) done+=1; }
+  const q=Q.filter(x=>x[4]===t.id).length; total+=q;
+  if(S.test&&S.test.ans){ Q.forEach((x,i)=>{ if(x[4]===t.id&&S.test.ans[i]===x[2]) done++; }); }
+  return Math.round(done/total*100);
+}
+function renderTabs(cur){
+  $("tabs").innerHTML=T.map(t=>{ const p=t.cards?topicProgress(t):null;
+    return `<a href="#${t.id}" ${t.id===cur?'aria-current="page"':""}>${t.tab}${p!==null?`<span class="pct">${p}%</span>`:""}</a>`; }).join("");
+  const a=$("tabs").querySelector('[aria-current="page"]'); if(a) a.scrollIntoView({block:"nearest",inline:"nearest"});
+}
+
+/* ================= VIEWS ================= */
+const main=$("main");
+function navFoot(id){ const i=T.findIndex(t=>t.id===id), p=T[i-1], n=T[i+1];
+  return `<div class="nav">${p?`<a class="btn" href="#${p.id}">← ${p.tab}</a>`:"<span></span>"}${n?`<a class="btn primary" href="#${n.id}">${n.tab} →</a>`:""}</div>`; }
+
+function viewHome(){
+  return `<h1>Get ready for the final exam</h1>
+  <p class="lede">The final has 65 multiple-choice items and one design task, for 72 points. Most items are scenarios: a teacher or learner does something, and you name the tool, band, stage, domain or knowledge area it shows.</p>
+  <div class="card"><h3>How to use this reviewer</h3><ol><li>Open a topic. Read its key ideas.</li><li>Flip through the flashcards until you know each one.</li><li>Do the sorting activities. Green means right; red means try another answer.</li><li>Take the 20-item practice test and review what you missed.</li><li>Draft your design task and check it against the list.</li></ol><p class="hint" style="margin:0">Your progress percentage shows on each tab and saves on this device.</p></div>
+  <h2>Topics on the exam</h2>
+  <div class="topics">${T.filter(t=>t.cards).map((t,i)=>{const p=topicProgress(t);return `<a href="#${t.id}"><span class="n">Topic ${i+1} · ${t.items} items</span><h3 style="margin:.2rem 0 0">${t.title}</h3><div class="meter" aria-hidden="true"><span style="width:${p}%"></span></div><span class="hint">${p}% done</span></a>`;}).join("")}
+  <a href="#test"><span class="n">20 questions</span><h3 style="margin:.2rem 0 0">Practice test</h3><span class="hint">${S.test&&S.test.done?`Last score: ${S.test.score} / 20`:"Not taken yet"}</span></a>
+  <a href="#design"><span class="n">Part II · 7 points</span><h3 style="margin:.2rem 0 0">Design task</h3><span class="hint">Draft and self-check</span></a></div>
+  ${navFoot("home")}`;
+}
+
+function viewTopic(t){
+  const n=T.indexOf(t);
+  let h=`<span class="tag">Topic ${n} · ${t.items} items on the exam</span><h1>${t.title}</h1>
+  <h2>Key ideas</h2><div class="card">${t.key.map((k,i)=>`<details class="k" ${i===0?"open":""}><summary>${k[0]}</summary><div>${k[1]}</div></details>`).join("")}</div>`;
+  if(t.id==="t4") h+=`<h2>Explore the cone</h2><p class="hint">Tap a band to see its example and Bruner stage.</p><div class="two"><div><div class="cone" id="cone">${BANDS.map((b,i)=>{const n=BANDS.length,t1=(.24+.76*i/n)*100,t2=(.24+.76*(i+1)/n)*100,l1=(100-t1)/2,l2=(100-t2)/2,hue=245-i*12;return `<button class="band" type="button" data-b="${i}" aria-pressed="false" style="background:hsl(${hue} 42% ${31+(i%2)*3}%);clip-path:polygon(${l1}% 0,${100-l1}% 0,${100-l2}% 100%,${l2}% 100%)"><span style="max-width:${Math.min(t1+2,62)}%">${b[0]}</span></button>`;}).join("")}</div><div class="axis"><span>↑ More abstract (tip)</span><span>More concrete (base) ↓</span></div></div><div class="card" id="bandOut" style="margin:0" aria-live="polite"></div></div>`;
+  if(t.id==="t5") h+=`<h2>Explore the TPACK model</h2><p class="hint">Tap a label on the diagram.</p><div class="two"><div class="card" style="margin:0;padding:.4rem"><svg viewBox="0 0 400 410" role="group" aria-label="TPACK diagram" style="width:100%;height:auto;display:block"><circle cx="200" cy="205" r="192" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="10 8"/><circle id="cTK" cx="200" cy="148" r="98" fill="var(--primary)" fill-opacity=".14" stroke="var(--primary)" stroke-width="2"/><circle id="cPK" cx="143" cy="248" r="98" fill="var(--good)" fill-opacity=".14" stroke="var(--good)" stroke-width="2"/><circle id="cCK" cx="257" cy="248" r="98" fill="var(--amber)" fill-opacity=".18" stroke="var(--amber)" stroke-width="2"/>${[["TK",200,92],["PK",100,276],["CK",300,276],["TPK",140,186],["TCK",260,186],["PCK",200,300],["TPACK",200,222],["CTX",200,392]].map(([k,x,y])=>{const lab=k==="CTX"?"Contexts":k,w=lab.length*9+18;return `<g class="vhit" tabindex="0" role="button" data-v="${k}" aria-label="${VENN[k][0]}"><rect x="${x-w/2}" y="${y-13}" width="${w}" height="26" rx="13"/><text x="${x}" y="${y+4.5}" text-anchor="middle">${lab}</text></g>`;}).join("")}</svg></div><div class="card" id="vennOut" style="margin:0" aria-live="polite"></div></div>`;
+  h+=`<h2>Flashcards</h2><p class="hint">Tap the card to flip it. Use Next to move on.</p>
+  <div class="card"><div class="deckbar"><span class="count" id="fcCount"></span><span class="row"><button class="btn sm" type="button" id="fcPrev">← Back</button><button class="btn sm" type="button" id="fcShuf">Shuffle</button><button class="btn sm primary" type="button" id="fcNext">Next →</button></span></div>
+  <div style="margin-top:.7rem"><button class="fc" type="button" id="fc" aria-pressed="false"><div class="fc-in"><div class="face front"><small>Term</small><b id="fcTerm"></b><small>Tap to see the meaning</small></div><div class="face back"><span id="fcDef"></span></div></div></button></div></div>`;
+  t.sorts.forEach((s,si)=>{ h+=`<h2>${s.title}</h2><div class="card" data-sort="${si}">${s.items.map((it,ii)=>`<div class="stmt" data-i="${ii}"><p>${esc(it[0])}</p><div class="choices">${s.choices.map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join("")}</div><div class="fb" aria-live="polite"></div></div>`).join("")}<div class="row" style="margin-top:.6rem"><button class="btn sm" type="button" data-reset="${si}">Reset this activity</button></div></div>`; });
+  if(t.order) h+=`<h2>${t.order.title}</h2><div class="card"><p class="hint" style="margin-top:0">Use the arrows to move each card. Then check your order.</p><div class="ord" id="ord"></div><div class="row" style="margin-top:.7rem"><button class="btn primary" type="button" id="ordCheck">Check my order</button></div><div class="fb" id="ordFb" aria-live="polite"></div></div>`;
+  return h+navFoot(t.id);
+}
+
+function bindTopic(t){
+  // flashcards
+  let order=t.cards.map((_,i)=>i), pos=0; const fc=$("fc");
+  function paint(){ const c=t.cards[order[pos]]; $("fcTerm").textContent=c[0]; $("fcDef").textContent=c[1]; fc.setAttribute("aria-pressed","false"); $("fcCount").textContent=`Card ${pos+1} of ${order.length} · ${Object.keys(S.seen[t.id]||{}).length} seen`; }
+  fc.onclick=()=>{ const f=fc.getAttribute("aria-pressed")!=="true"; fc.setAttribute("aria-pressed",String(f)); if(f){ (S.seen[t.id]=S.seen[t.id]||{})[order[pos]]=1; save(); $("fcCount").textContent=`Card ${pos+1} of ${order.length} · ${Object.keys(S.seen[t.id]).length} seen`; renderTabs(t.id);} };
+  $("fcNext").onclick=()=>{pos=(pos+1)%order.length;paint();};
+  $("fcPrev").onclick=()=>{pos=(pos-1+order.length)%order.length;paint();};
+  $("fcShuf").onclick=()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}pos=0;paint();};
+  paint();
+  // sorters
+  main.querySelectorAll("[data-sort]").forEach(box=>{ const si=+box.dataset.sort, s=t.sorts[si], key=t.id+"-"+si; S.sort[key]=S.sort[key]||{};
+    function mark(st,ii,c){ const ok=c===s.items[ii][1]; st.querySelectorAll("[data-c]").forEach(x=>x.classList.remove("ok","no")); const b=[...st.querySelectorAll("[data-c]")].find(x=>x.dataset.c===c); if(b) b.classList.add(ok?"ok":"no");
+      const fb=st.querySelector(".fb"); fb.className="fb "+(ok?"ok-t":"no-t"); fb.textContent=ok?"✓ Correct.":"✕ Not this one. Try another answer."; return ok; }
+    box.querySelectorAll(".stmt").forEach(st=>{ const ii=+st.dataset.i; if(S.sort[key][ii]) mark(st,ii,s.items[ii][1]);
+      st.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{ const ok=mark(st,ii,b.dataset.c); if(ok&&!S.sort[key][ii]){S.sort[key][ii]=1;save();renderTabs(t.id);} }); });
+    box.querySelector("[data-reset]").onclick=()=>{ S.sort[key]={}; save(); box.querySelectorAll(".stmt").forEach(st=>{st.querySelectorAll("[data-c]").forEach(x=>x.classList.remove("ok","no")); const fb=st.querySelector(".fb"); fb.textContent=""; fb.className="fb";}); renderTabs(t.id); };
+  });
+  // order
+  if(t.order){ const items=t.order.items; let ord=items.map((_,i)=>i); do{ ord.sort(()=>Math.random()-.5);}while(items.length>1&&ord.every((v,i)=>v===i));
+    const box=$("ord");
+    function paintO(){ box.innerHTML=ord.map((k,p)=>`<div class="oi"><span class="n">${p+1}</span><span class="t">${esc(items[k])}</span><button type="button" aria-label="Move up" data-u="${p}" ${p?"":"disabled"}>↑</button><button type="button" aria-label="Move down" data-d="${p}" ${p<ord.length-1?"":"disabled"}>↓</button></div>`).join("");
+      box.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{const p=+b.dataset.u;[ord[p-1],ord[p]]=[ord[p],ord[p-1]];paintO();const f=box.querySelector(`[data-u="${p-1}"]`)||box.querySelector(`[data-d="${p-1}"]`);if(f)f.focus();});
+      box.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const p=+b.dataset.d;[ord[p+1],ord[p]]=[ord[p],ord[p+1]];paintO();const f=box.querySelector(`[data-d="${p+1}"]`)||box.querySelector(`[data-u="${p+1}"]`);if(f)f.focus();}); }
+    paintO();
+    $("ordCheck").onclick=()=>{ const ok=ord.every((v,i)=>v===i), fb=$("ordFb"); fb.className="fb "+(ok?"ok-t":"no-t");
+      const right=ord.filter((v,i)=>v===i).length;
+      fb.textContent=ok?"✓ Correct order!":`✕ ${right} of ${ord.length} are in the right place. Keep trying.`; if(ok){S.order[t.id]=1;save();renderTabs(t.id);} };
+  }
+  // cone
+  if(t.id==="t4"){ const out=$("bandOut");
+    function showB(i){ main.querySelectorAll(".band").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.b===i))); const b=BANDS[i];
+      out.innerHTML=`<p class="hint" style="margin:0 0 .2rem">Band ${BANDS.length-i} of ${BANDS.length}, counted from the base</p><h3 style="font-size:1.2rem">${b[0]}</h3><span class="tag">Bruner: ${b[2]}</span><p style="margin:0"><b>Example:</b> ${b[1]}</p>`; }
+    main.querySelectorAll(".band").forEach(b=>b.onclick=()=>showB(+b.dataset.b)); showB(BANDS.length-1); }
+  // venn
+  if(t.id==="t5"){ const out=$("vennOut"); const circ={TK:["cTK"],PK:["cPK"],CK:["cCK"],TPK:["cTK","cPK"],TCK:["cTK","cCK"],PCK:["cPK","cCK"],TPACK:["cTK","cPK","cCK"],CTX:[]};
+    function showV(k){ main.querySelectorAll(".vhit").forEach(g=>g.classList.toggle("on",g.dataset.v===k)); ["cTK","cPK","cCK"].forEach(c=>{const e=$(c);e.setAttribute("stroke-width",circ[k].includes(c)?"5":"2");e.setAttribute("fill-opacity",circ[k].includes(c)?".3":".1");});
+      out.innerHTML=`<h3 style="font-size:1.2rem">${VENN[k][0]}</h3><p style="margin:0">${VENN[k][1]}</p>`; }
+    main.querySelectorAll(".vhit").forEach(g=>{g.onclick=()=>showV(g.dataset.v);g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showV(g.dataset.v);}};}); showV("TPACK"); }
+}
+
+/* practice test */
+function viewTest(){ return `<h1>Practice test</h1><p class="lede">20 new questions across all five topics. You see the answer and the reason right after each one. These are not the exam items.</p><div id="qbox"></div>${navFoot("test")}`; }
+function bindTest(){
+  const box=$("qbox");
+  if(!S.test) S.test={ans:Array(Q.length).fill(null),cur:0,done:false,score:0,only:null};
+  function list(){ return S.test.only||Q.map((_,i)=>i); }
+  function start(only){ S.test={ans:S.test&&only?S.test.ans.map((a,i)=>only.includes(i)?null:a):Array(Q.length).fill(null),cur:0,done:false,score:0,only:only||null}; save(); paint(); }
+  function paint(){
+    const L=list();
+    if(S.test.done){ const missed=Q.map((q,i)=>S.test.ans[i]===q[2]?null:i).filter(x=>x!==null);
+      const score=Q.length-missed.length; S.test.score=score; save(); renderTabs("test");
+      const byT=T.filter(t=>t.cards).map((t,n)=>{const qs=Q.map((q,i)=>[q,i]).filter(([q])=>q[4]===t.id);const r=qs.filter(([q,i])=>S.test.ans[i]===q[2]).length;return `<tr><td>${n+1}. ${t.title}</td><td style="text-align:right;font-variant-numeric:tabular-nums">${r} / ${qs.length}</td></tr>`;}).join("");
+      box.innerHTML=`<div class="qcard"><p class="hint" style="margin:0">Your score</p><p class="big">${score} <span style="font-size:1.4rem" class="hint">/ ${Q.length}</span></p><div class="meter" aria-hidden="true"><span style="width:${score/Q.length*100}%"></span></div>
+      ${missed.length?`<p style="margin:.9rem 0 0;font-weight:700">Questions to review:</p><div class="missed">${missed.map(i=>`<span class="chip">${i+1}</span>`).join("")}</div>`:`<p style="margin-top:.9rem;font-weight:700;color:var(--good)">✓ Perfect score!</p>`}
+      <div class="scroll" style="margin-top:.8rem"><table><tr><th>Topic</th><th style="text-align:right">Correct</th></tr>${byT}</table></div>
+      <div class="row" style="margin-top:1rem">${missed.length?`<button class="btn primary" type="button" id="retryMissed">Retry the ${missed.length} I missed</button>`:""}<button class="btn" type="button" id="retryAll">Take the whole test again</button></div></div>`;
+      const rm=$("retryMissed"); if(rm) rm.onclick=()=>start(missed); $("retryAll").onclick=()=>start(null); return; }
+    const idx=L[S.test.cur], q=Q[idx], a=S.test.ans[idx], ans=a!==null;
+    box.innerHTML=`<div class="qcard"><div class="qtop"><b>Question ${S.test.cur+1} of ${L.length}</b><span class="hint">Topic ${T.findIndex(t=>t.id===q[4])}</span></div>
+      <div class="meter" aria-hidden="true" style="margin-bottom:.9rem"><span style="width:${S.test.cur/L.length*100}%"></span></div>
+      <p class="qq">${esc(q[0])}</p><div class="qo">${q[1].map((o,j)=>{let cls="",m="";if(ans){if(j===q[2]){cls="ok";m="✓ Correct";}else if(j===a){cls="no";m="✕ Your answer";}}return `<button type="button" class="${cls}" data-j="${j}" ${ans?"disabled":""}><span class="L">${"ABCD"[j]}</span><span>${esc(o)}</span><span class="m">${m}</span></button>`;}).join("")}</div>
+      ${ans?`<div class="why"><b>${a===q[2]?"✓ Correct.":"✕ Not quite."}</b> ${esc(q[3])}</div><div class="row" style="margin-top:1rem;justify-content:flex-end"><button class="btn primary" type="button" id="qNext">${S.test.cur===L.length-1?"See my score":"Next question →"}</button></div>`:""}</div>`;
+    box.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{S.test.ans[idx]=+b.dataset.j;save();paint();$("qNext")?.focus();});
+    const nx=$("qNext"); if(nx) nx.onclick=()=>{ if(S.test.cur===L.length-1){S.test.done=true;} else S.test.cur++; save(); paint(); window.scrollTo({top:0}); };
+  }
+  paint();
+}
+
+/* design task */
+function viewDesign(){ return `<h1>Design task practice</h1><p class="lede">Part II asks you to design a short technology-enhanced activity for a class that includes a learner with special needs. It is worth 7 points.</p>
+  <div class="card"><h3>Draft your design</h3><p class="hint" style="margin-top:0">Write 5 to 8 sentences for your own field of specialization. It saves on this device as you type.</p><label for="dz" class="hint" style="display:block;margin-bottom:.3rem;font-weight:700;color:var(--ink)">My design</label><textarea id="dz" placeholder="Objective: … Learner with special needs: … First, learners … Then, they use … This fits TPACK because … Accommodation: … Safety rule: …">${esc(S.design.text||"")}</textarea><div class="saved" id="dzs" aria-live="polite"></div></div>
+  <div class="card check"><h3>Check your draft</h3><p class="hint" style="margin-top:0">Tick each one only if your draft really does it.</p>${DESIGN_CHECK.map((c,i)=>`<label><input type="checkbox" data-k="${i}" ${S.design.checks[i]?"checked":""}><span>${c}</span></label>`).join("")}<div class="meter" style="margin-top:.6rem" aria-hidden="true"><span id="dm"></span></div><p class="fb" id="dmt" aria-live="polite"></p></div>
+  <details class="card k" style="padding:1rem 1.2rem"><summary>See a sample answer</summary><div><p style="margin:0">For a Grade 4 Science class with a learner who is hard of hearing, the objective is to identify the parts of a flower. Learners first take apart real gumamela flowers (direct purposeful experience). Then they label a flower diagram together on a shared Padlet board. The content is concrete and visual, the hands-on strategy suits young learners, and Padlet lets everyone post and see the labels at once. Accommodation: written step-by-step instructions and captions on any video used. Safety rule: post only first names and no personal photos on the shared board.</p></div></details>
+  <div class="card"><h3>Common ways to lose points</h3><ul style="margin:0"><li>A vague objective, such as \"understand plants\"</li><li>Jumping straight to a digital tool with no concrete experience first</li><li>A TPACK part that only defines the three areas</li><li>A general accommodation, such as \"give extra help\"</li></ul></div>${navFoot("design")}`; }
+function bindDesign(){ let t; $("dz").oninput=e=>{S.design.text=e.target.value;save();clearTimeout(t);$("dzs").textContent="Saved";t=setTimeout(()=>$("dzs").textContent="",1200);};
+  function m(){ const n=S.design.checks.filter(Boolean).length; $("dm").style.width=(n/DESIGN_CHECK.length*100)+"%"; const f=$("dmt"); f.className="fb "+(n===DESIGN_CHECK.length?"ok-t":""); f.textContent=n===DESIGN_CHECK.length?"✓ Your draft has every part. You're ready.":`${n} of ${DESIGN_CHECK.length} parts done.`; }
+  main.querySelectorAll("[data-k]").forEach(c=>c.onchange=()=>{S.design.checks[+c.dataset.k]=c.checked;save();m();}); m(); }
+
+/* ================= ROUTER ================= */
+function route(){
+  const id=(location.hash||"#home").slice(1); const t=T.find(x=>x.id===id)||T[0];
+  if(t.id==="home") main.innerHTML=viewHome();
+  else if(t.id==="test"){ main.innerHTML=viewTest(); bindTest(); }
+  else if(t.id==="design"){ main.innerHTML=viewDesign(); bindDesign(); }
+  else { main.innerHTML=viewTopic(t); bindTopic(t); }
+  renderTabs(t.id); window.scrollTo({top:0}); main.focus({preventScroll:true});
+}
+window.addEventListener("hashchange",route);
+prefs(); route();
+}
+</script>
+</body>
+</html>
